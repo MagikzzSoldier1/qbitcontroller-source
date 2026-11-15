@@ -1,0 +1,76 @@
+name: Update source
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/update.yml"]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate apps.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > update.py <<'PY'
+          import json, os, urllib.request
+          
+          REPO = "Bartuzen/qBitController"
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "altsource"}
+          if os.environ.get("GITHUB_TOKEN"):
+              headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+          req = urllib.request.Request("https://api.github.com/repos/" + REPO + "/releases", headers=headers)
+          releases = json.load(urllib.request.urlopen(req))
+          
+          versions = []
+          for r in releases:
+              if r["draft"] or r["prerelease"]:
+                  continue
+              ipa = next((a for a in r["assets"] if a["name"].endswith(".ipa")), None)
+              if not ipa:
+                  continue
+              versions.append({
+                  "version": r["tag_name"].lstrip("v"),
+                  "date": r["published_at"],
+                  "localizedDescription": (r.get("body") or "")[:3000],
+                  "downloadURL": ipa["browser_download_url"],
+                  "size": ipa["size"],
+                  "minOSVersion": "14.0",
+              })
+          versions = versions[:15]
+          
+          latest = versions[0]
+          source = {
+              "name": "qBitController (auto)",
+              "identifier": "dev.bartuzen.qbitcontroller.altsource",
+              "sourceURL": "https://raw.githubusercontent.com/MagikzzSoldier1/qbitcontroller-source/main/apps.json",
+              "apps": [{
+                  "name": "qBitController",
+                  "bundleIdentifier": "dev.bartuzen.qbitcontroller",
+                  "developerName": "Bartuzen",
+                  "subtitle": "Control qBittorrent from your phone",
+                  "localizedDescription": "Free and open-source app for controlling qBittorrent on your servers.",
+                  "iconURL": "https://raw.githubusercontent.com/Bartuzen/qBitController/master/fastlane/metadata/android/en-US/images/icon.png",
+                  "tintColor": "1E88E5",
+                  "versions": versions,
+                  "version": latest["version"],
+                  "versionDate": latest["date"],
+                  "downloadURL": latest["downloadURL"],
+                  "size": latest["size"],
+              }],
+              "news": [],
+          }
+          with open("apps.json", "w", encoding="utf-8") as f:
+              json.dump(source, f, ensure_ascii=False, indent=2)
+          print("latest:", latest["version"])
+          PY
+          python3 update.py
+          rm update.py
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Update qBitController source
+          file_pattern: apps.json
