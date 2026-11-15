@@ -1,0 +1,87 @@
+{
+  "name": "qBitController (auto)",
+  "identifier": "dev.bartuzen.qbitcontroller.altsource",
+  "sourceURL": "https://raw.githubusercontent.com/MagikzzSoldier1/qbitcontroller-source/main/apps.json",
+  "apps": [
+    {
+      "name": "qBitController",
+      "bundleIdentifier": "dev.bartuzen.qbitcontroller",
+      "developerName": "Bartuzen",
+      "subtitle": "Control qBittorrent from your phone",
+      "localizedDescription": "Free and open-source app for controlling qBittorrent on your servers.",
+      "iconURL": "https://raw.githubusercontent.com/Bartuzen/qBitController/master/fastlane/metadata/android/en-US/images/icon.png",
+      "tintColor": "1E88E5",
+      "versions": [
+        {
+          "version": "2.2.1",
+          "date": "2026-07-28T21:20:24Z",
+          "localizedDescription": "- Updated translations",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.2.1/qbitcontroller-2.2.1-ios.ipa",
+          "size": 18243979,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-05-05T14:55:32Z",
+          "localizedDescription": "- Added support for qBittorrent 5.2.0\n- Updated minimum Android version from 5 to 6\n- Added option to hide server URLs in the sidebar\n- Added option to show downloaded and uploaded amount in torrent list\n- Made download and upload speeds texts different colors to be easier to distinguish\n- Added option to sort by downloaded and uploaded size\n- Added existing folders as suggestions for download path when adding a torrent\n- Bug fixes",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.2.0/qbitcontroller-2.2.0-ios.ipa",
+          "size": 18204383,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2025-09-01T14:44:00Z",
+          "localizedDescription": "- Improved performance for torrent list and search results\n- Dates are now displayed in relative format (can be reverted in settings)\n- Changed selected item colors\n- Added select all and select inverse to RSS and search torrents multi-select\n- Added support for opening multiple windows on Android\n- Added read cache hit to statistics\n- Bug fixes",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.1.0/qbitcontroller-2.1.0-ios.ipa",
+          "size": 20348468,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2.0.4",
+          "date": "2025-07-19T09:41:56Z",
+          "localizedDescription": "- Added option to change app color\n- Bug fixes",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.0.4/qbitcontroller-2.0.4-ios.ipa",
+          "size": 19984729,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2.0.3",
+          "date": "2025-07-17T20:42:04Z",
+          "localizedDescription": "- Fix authentication failure that occurs after the first authentication expires",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.0.3/qbitcontroller-2.0.3-ios.ipa",
+          "size": 19855876,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2.0.2",
+          "date": "2025-07-16T18:28:39Z",
+          "localizedDescription": "- Removed minimum character requirements for server username and password\n- Torrent folders can now be expanded or collapsed by clicking directly on the folder\n- Minor user interface improvements\n- Bug fixes",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.0.2/qbitcontroller-2.0.2-ios.ipa",
+          "size": 19852786,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2.0.1",
+          "date": "2025-07-11T09:55:51Z",
+          "localizedDescription": "- Bug fixes",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.0.1/qbitcontroller-2.0.1-ios.ipa",
+          "size": 19688524,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2025-07-07T13:32:02Z",
+          "localizedDescription": "- Completely redesigned and updated user interface\n- Added support for iOS and desktop\n- Bug fixes",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.0.0/qbitcontroller-2.0.0-ios.ipa",
+          "size": 19653292,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "version": "2.2.1",
+      "versionDate": "2026-07-28T21:20:24Z",
+      "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.2.1/qbitcontroller-2.2.1-ios.ipa",
+      "size": 18243979
+    }
+  ],
+  "news": []
+}
