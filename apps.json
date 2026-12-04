@@ -13,6 +13,14 @@
       "tintColor": "1E88E5",
       "versions": [
         {
+          "version": "2.3.0",
+          "date": "2026-12-04T20:16:39Z",
+          "localizedDescription": "- Added force start option to torrent list\n- Added option to add and remove tags to torrents in torrent list\n- Added mode option to custom torrent share limits\n- Added option to remember last selected server\n- Added magnet link handler for Windows\n- Bug fixes",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.3.0/qbitcontroller-2.3.0-ios.ipa",
+          "size": 18306966,
+          "minOSVersion": "14.0"
+        },
+        {
           "version": "2.2.1",
           "date": "2026-07-28T21:20:24Z",
           "localizedDescription": "- Updated translations",
@@ -77,10 +85,10 @@
           "minOSVersion": "14.0"
         }
       ],
-      "version": "2.2.1",
-      "versionDate": "2026-07-28T21:20:24Z",
-      "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.2.1/qbitcontroller-2.2.1-ios.ipa",
-      "size": 18243979
+      "version": "2.3.0",
+      "versionDate": "2026-12-04T20:16:39Z",
+      "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.3.0/qbitcontroller-2.3.0-ios.ipa",
+      "size": 18306966
     }
   ],
   "news": []
